@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.egg-info/
+/data/
+models/*.pt
+models/*.log
+frontend/node_modules/
+frontend/dist/
+.DS_Store
+public/
+.vercel
+.env*

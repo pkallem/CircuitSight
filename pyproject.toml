@@ -1,0 +1,32 @@
+[project]
+name = "circuitsight"
+version = "0.1.0"
+description = "Design, check and record electronics builds"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+# What the hosted app needs. The breadboard research tools add "lab".
+dependencies = [
+  "numpy", "opencv-python-headless", "networkx",
+  "fastapi", "python-multipart", "pydantic",
+  "anthropic", "psycopg[binary]",
+]
+
+[project.optional-dependencies]
+local = ["uvicorn[standard]"]
+lab = ["torch"]
+mcp = ["mcp>=2"]
+dev = ["pytest", "httpx", "uvicorn[standard]"]
+
+[tool.vercel]
+entrypoint = "circuitsight.server.web:app"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["circuitsight*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
