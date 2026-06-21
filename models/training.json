@@ -1,0 +1,9 @@
+{
+  "images": 6000,
+  "steps": 8000,
+  "batch": 16,
+  "seed": 0,
+  "device": "mps",
+  "seconds": 1452,
+  "data": "synthetic renders of the FAMILIAR topologies only"
+}

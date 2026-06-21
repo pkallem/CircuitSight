@@ -1,0 +1,334 @@
+{
+  "cases_per_split": 100,
+  "calibration": {
+    "sigma": {
+      "resistor": 0.24,
+      "led": 0.29,
+      "capacitor": 0.22999999999999998,
+      "wire": 0.27
+    },
+    "temperature": 3.0,
+    "outlier": 0.005,
+    "cases": 200,
+    "lead_samples": {
+      "resistor": 632,
+      "led": 334,
+      "capacitor": 138,
+      "wire": 798
+    }
+  },
+  "splits": {
+    "standard/1view": {
+      "component_precision": 1.0,
+      "component_recall": 0.9979591836734694,
+      "lead_hole_accuracy": 0.9979550102249489,
+      "lead_error_pitches": 0.002044989775051125,
+      "resistor_value_accuracy": 0.9754601226993865,
+      "led_polarity_accuracy": 1.0,
+      "connection_precision": 1.0,
+      "connection_recall": 0.9866666666666667,
+      "exact_netlist": [
+        0.93,
+        0.87,
+        0.97
+      ],
+      "exact_topology": [
+        0.97,
+        0.93,
+        1.0
+      ],
+      "truth_in_candidates": 0.98,
+      "lead_ece": 0.014480525301928176,
+      "netlist_ece": 0.0784280678287435,
+      "mean_netlist_classes": 159.02,
+      "board_failures": 0,
+      "seconds_per_case": 1.8705964970588684
+    },
+    "standard/3view": {
+      "component_precision": 1.0,
+      "component_recall": 1.0,
+      "lead_hole_accuracy": 1.0,
+      "lead_error_pitches": 0.0,
+      "resistor_value_accuracy": 0.9754601226993865,
+      "led_polarity_accuracy": 1.0,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "exact_netlist": [
+        0.96,
+        0.92,
+        0.99
+      ],
+      "exact_topology": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "truth_in_candidates": 0.99,
+      "lead_ece": 0.004355096629402144,
+      "netlist_ece": 0.06763375141913115,
+      "mean_netlist_classes": 154.6,
+      "board_failures": 0,
+      "seconds_per_case": 1.2707078409194947
+    },
+    "lighting/1view": {
+      "component_precision": 1.0,
+      "component_recall": 1.0,
+      "lead_hole_accuracy": 0.9612068965517241,
+      "lead_error_pitches": 0.03987068965517242,
+      "resistor_value_accuracy": 0.9936305732484076,
+      "led_polarity_accuracy": 1.0,
+      "connection_precision": 1.0,
+      "connection_recall": 0.9978260869565218,
+      "exact_netlist": [
+        0.99,
+        0.97,
+        1.0
+      ],
+      "exact_topology": [
+        0.99,
+        0.97,
+        1.0
+      ],
+      "truth_in_candidates": 0.99,
+      "lead_ece": 0.022165286196222454,
+      "netlist_ece": 0.17272029047031187,
+      "mean_netlist_classes": 165.66,
+      "board_failures": 0,
+      "seconds_per_case": 0.8682392001152038
+    },
+    "lighting/3view": {
+      "component_precision": 1.0,
+      "component_recall": 1.0,
+      "lead_hole_accuracy": 1.0,
+      "lead_error_pitches": 0.0,
+      "resistor_value_accuracy": 1.0,
+      "led_polarity_accuracy": 1.0,
+      "connection_precision": 1.0,
+      "connection_recall": 1.0,
+      "exact_netlist": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "exact_topology": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "truth_in_candidates": 1.0,
+      "lead_ece": 0.004966812905107774,
+      "netlist_ece": 0.11019465242349188,
+      "mean_netlist_classes": 140.51,
+      "board_failures": 0,
+      "seconds_per_case": 1.2602750182151794
+    },
+    "angle/1view": {
+      "component_precision": 0.9978947368421053,
+      "component_recall": 1.0,
+      "lead_hole_accuracy": 0.8987341772151899,
+      "lead_error_pitches": 0.10213969105985884,
+      "resistor_value_accuracy": 0.9808917197452229,
+      "led_polarity_accuracy": 1.0,
+      "connection_precision": 0.9629629629629629,
+      "connection_recall": 0.911340206185567,
+      "exact_netlist": [
+        0.75,
+        0.66,
+        0.83
+      ],
+      "exact_topology": [
+        0.77,
+        0.69,
+        0.85
+      ],
+      "truth_in_candidates": 1.0,
+      "lead_ece": 0.019974473009026012,
+      "netlist_ece": 0.08023430086952507,
+      "mean_netlist_classes": 139.58,
+      "board_failures": 0,
+      "seconds_per_case": 0.9940136313438416
+    },
+    "angle/3view": {
+      "component_precision": 0.9978947368421053,
+      "component_recall": 1.0,
+      "lead_hole_accuracy": 0.9947257383966245,
+      "lead_error_pitches": 0.005274261603375527,
+      "resistor_value_accuracy": 0.9872611464968153,
+      "led_polarity_accuracy": 1.0,
+      "connection_precision": 0.9876288659793815,
+      "connection_recall": 0.9876288659793815,
+      "exact_netlist": [
+        0.95,
+        0.91,
+        0.99
+      ],
+      "exact_topology": [
+        0.97,
+        0.93,
+        1.0
+      ],
+      "truth_in_candidates": 1.0,
+      "lead_ece": 0.010224693726566963,
+      "netlist_ece": 0.08520792759732437,
+      "mean_netlist_classes": 152.98,
+      "board_failures": 0,
+      "seconds_per_case": 1.5744735407829284
+    },
+    "occlusion/1view": {
+      "component_precision": 0.9794238683127572,
+      "component_recall": 0.9635627530364372,
+      "lead_hole_accuracy": 0.990546218487395,
+      "lead_error_pitches": 0.009453781512605041,
+      "resistor_value_accuracy": 0.9634146341463414,
+      "led_polarity_accuracy": 1.0,
+      "connection_precision": 0.9704142011834319,
+      "connection_recall": 0.9196261682242991,
+      "exact_netlist": [
+        0.75,
+        0.6697500000000001,
+        0.83
+      ],
+      "exact_topology": [
+        0.79,
+        0.70975,
+        0.87
+      ],
+      "truth_in_candidates": 0.82,
+      "lead_ece": 0.012822699527990382,
+      "netlist_ece": 0.09583039099498006,
+      "mean_netlist_classes": 178.73,
+      "board_failures": 0,
+      "seconds_per_case": 9.665863258838653
+    },
+    "occlusion/3view": {
+      "component_precision": 0.98989898989899,
+      "component_recall": 0.9919028340080972,
+      "lead_hole_accuracy": 0.996938775510204,
+      "lead_error_pitches": 0.003061224489795918,
+      "resistor_value_accuracy": 0.9878048780487805,
+      "led_polarity_accuracy": 1.0,
+      "connection_precision": 0.992467043314501,
+      "connection_recall": 0.9850467289719627,
+      "exact_netlist": [
+        0.92,
+        0.86,
+        0.97
+      ],
+      "exact_topology": [
+        0.94,
+        0.89,
+        0.98
+      ],
+      "truth_in_candidates": 0.95,
+      "lead_ece": 0.005179382458484754,
+      "netlist_ece": 0.0589598508116876,
+      "mean_netlist_classes": 159.48,
+      "board_failures": 0,
+      "seconds_per_case": 4.588573710918427
+    },
+    "unfamiliar/1view": {
+      "component_precision": 0.9484848484848485,
+      "component_recall": 0.9357249626307922,
+      "lead_hole_accuracy": 0.9624600638977636,
+      "lead_error_pitches": 0.04079158770915773,
+      "resistor_value_accuracy": 0.9860335195530726,
+      "led_polarity_accuracy": 1.0,
+      "connection_precision": 0.9611764705882353,
+      "connection_recall": 0.7347122302158273,
+      "exact_netlist": [
+        0.48,
+        0.38,
+        0.58
+      ],
+      "exact_topology": [
+        0.51,
+        0.42,
+        0.61
+      ],
+      "truth_in_candidates": 0.61,
+      "lead_ece": 0.01144010040105118,
+      "netlist_ece": 0.2505515657354207,
+      "mean_netlist_classes": 419.46,
+      "board_failures": 0,
+      "seconds_per_case": 0.8253128719329834
+    },
+    "unfamiliar/3view": {
+      "component_precision": 0.947129909365559,
+      "component_recall": 0.9372197309417041,
+      "lead_hole_accuracy": 0.9681020733652312,
+      "lead_error_pitches": 0.03321918201713906,
+      "resistor_value_accuracy": 0.9861111111111112,
+      "led_polarity_accuracy": 1.0,
+      "connection_precision": 0.9598163030998852,
+      "connection_recall": 0.7517985611510791,
+      "exact_netlist": [
+        0.52,
+        0.42,
+        0.62
+      ],
+      "exact_topology": [
+        0.57,
+        0.47,
+        0.67
+      ],
+      "truth_in_candidates": 0.64,
+      "lead_ece": 0.02329953356742253,
+      "netlist_ece": 0.30833810427756114,
+      "mean_netlist_classes": 391.54,
+      "board_failures": 0,
+      "seconds_per_case": 0.8404600477218628
+    },
+    "ambiguous/1view": {
+      "component_precision": 1.0,
+      "component_recall": 1.0,
+      "lead_hole_accuracy": 0.8718487394957983,
+      "lead_error_pitches": 0.12858635878400534,
+      "resistor_value_accuracy": 0.9872611464968153,
+      "led_polarity_accuracy": 1.0,
+      "connection_precision": 0.9365750528541226,
+      "connection_recall": 0.9040816326530612,
+      "exact_netlist": [
+        0.72,
+        0.63,
+        0.8
+      ],
+      "exact_topology": [
+        0.74,
+        0.65,
+        0.82
+      ],
+      "truth_in_candidates": 1.0,
+      "lead_ece": 0.04537697327917013,
+      "netlist_ece": 0.12872635291605905,
+      "mean_netlist_classes": 138.2,
+      "board_failures": 0,
+      "seconds_per_case": 0.4840405797958374
+    },
+    "ambiguous/3view": {
+      "component_precision": 0.9957983193277311,
+      "component_recall": 0.9957983193277311,
+      "lead_hole_accuracy": 0.9936708860759493,
+      "lead_error_pitches": 0.006329113924050633,
+      "resistor_value_accuracy": 0.9872611464968153,
+      "led_polarity_accuracy": 1.0,
+      "connection_precision": 0.997946611909651,
+      "connection_recall": 0.9918367346938776,
+      "exact_netlist": [
+        0.95,
+        0.9,
+        0.99
+      ],
+      "exact_topology": [
+        0.97,
+        0.93,
+        1.0
+      ],
+      "truth_in_candidates": 1.0,
+      "lead_ece": 0.006152401506460794,
+      "netlist_ece": 0.07010757312244056,
+      "mean_netlist_classes": 140.06,
+      "board_failures": 0,
+      "seconds_per_case": 0.7213233733177185
+    }
+  }
+}

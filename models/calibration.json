@@ -1,0 +1,17 @@
+{
+  "sigma": {
+    "resistor": 0.24,
+    "led": 0.29,
+    "capacitor": 0.22999999999999998,
+    "wire": 0.27
+  },
+  "temperature": 3.0,
+  "outlier": 0.005,
+  "cases": 200,
+  "lead_samples": {
+    "resistor": 632,
+    "led": 334,
+    "capacitor": 138,
+    "wire": 798
+  }
+}

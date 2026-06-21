@@ -1,0 +1,82 @@
+{
+  "standard": {
+    "cases": 100,
+    "truth_missing": 2,
+    "truth_missing_with_part_missed_or_spurious": 1,
+    "truth_missing_with_coverage_warning": 0,
+    "coverage_warning": 0,
+    "capacitors_matched_by_column_span": {
+      "under_7": {
+        "matched": 18,
+        "total": 18
+      },
+      "7_to_12": {
+        "matched": 27,
+        "total": 27
+      },
+      "13_or_more": {
+        "matched": 2,
+        "total": 2
+      }
+    }
+  },
+  "ambiguous": {
+    "cases": 100,
+    "truth_missing": 0,
+    "truth_missing_with_part_missed_or_spurious": 0,
+    "truth_missing_with_coverage_warning": 0,
+    "coverage_warning": 4,
+    "capacitors_matched_by_column_span": {
+      "7_to_12": {
+        "matched": 25,
+        "total": 25
+      },
+      "under_7": {
+        "matched": 19,
+        "total": 19
+      },
+      "13_or_more": {
+        "matched": 3,
+        "total": 3
+      }
+    }
+  },
+  "occlusion": {
+    "cases": 100,
+    "truth_missing": 18,
+    "truth_missing_with_part_missed_or_spurious": 17,
+    "truth_missing_with_coverage_warning": 3,
+    "coverage_warning": 3,
+    "capacitors_matched_by_column_span": {
+      "under_7": {
+        "matched": 11,
+        "total": 11
+      },
+      "7_to_12": {
+        "matched": 25,
+        "total": 25
+      },
+      "13_or_more": {
+        "matched": 1,
+        "total": 1
+      }
+    }
+  },
+  "unfamiliar": {
+    "cases": 100,
+    "truth_missing": 39,
+    "truth_missing_with_part_missed_or_spurious": 36,
+    "truth_missing_with_coverage_warning": 1,
+    "coverage_warning": 1,
+    "capacitors_matched_by_column_span": {
+      "13_or_more": {
+        "matched": 1,
+        "total": 37
+      },
+      "7_to_12": {
+        "matched": 31,
+        "total": 35
+      }
+    }
+  }
+}
