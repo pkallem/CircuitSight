@@ -1,0 +1,12 @@
+.venv
+/data
+/models
+/docs
+/paper
+/tests
+/scripts
+/examples
+frontend/node_modules
+frontend/dist
+.pytest_cache
+*.egg-info
