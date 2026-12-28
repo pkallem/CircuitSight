@@ -10,9 +10,9 @@ from .design import LIBRARY, nets
 WEAK = ("disputed", "guessed", "single", "proposed")
 THEMES = {
     # Drawn on a cutting mat: cream part cards, bright wires.
-    "mat": {"bg": "#20443b", "grid": "#2c554a", "card": "#f4f7fb", "edge": "#10261f", "ink": "#141a22",
-            "muted": "#a9c4b9", "gnd": "#0d0d0d", "power": "#ff6b4a", "new": "#ffd23f",
-            "wires": ["#7cc4ff", "#ffb454", "#8be28b", "#d5a6ff", "#ff9ecb", "#63e0d6", "#e6e67a", "#f2f2f2"]},
+    "mat": {"bg": "#ffffff", "grid": "#f0f0f2", "card": "#fafafa", "edge": "#d4d4d8", "ink": "#0a0a0a",
+            "muted": "#71717a", "gnd": "#27272a", "power": "#dc2626", "new": "#d97706",
+            "wires": ["#2563eb", "#d97706", "#16a34a", "#9333ea", "#db2777", "#0891b2", "#65a30d", "#ea580c"]},
     "paper": {"bg": "#ffffff", "grid": "#ffffff", "card": "#f8fafc", "edge": "#334155", "ink": "#111827",
               "muted": "#64748b", "gnd": "#111827", "power": "#dc2626", "new": "#d97706",
               "wires": ["#2563eb", "#d97706", "#059669", "#7c3aed", "#db2777", "#0891b2", "#65a30d", "#ea580c"]},

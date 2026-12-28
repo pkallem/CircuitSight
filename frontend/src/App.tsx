@@ -40,10 +40,10 @@ export default function App() {
   return (
     <>
       <header>
-        <h1><a href="#/"><Icon name="logo" size={20} />Circuit<span>Sight</span></a></h1>
-        <nav><a className={`navlink${!page ? " on" : ""}`} href="#/"><Icon name="grid" />Projects</a>
-          <a className={`navlink${page === "archive" ? " on" : ""}`} href="#/archive"><Icon name="archive" />Archive</a>
-          {page === "p" && <span className="navlink on"><Icon name="board" />Editor</span>}</nav>
+        <h1><a href="#/"><Icon name="logo" size={18} />CircuitSight</a></h1>
+        <nav><a className={`navlink${!page ? " on" : ""}`} href="#/">Projects</a>
+          <a className={`navlink${page === "archive" ? " on" : ""}`} href="#/archive">Archive</a>
+          {page === "p" && <span className="navlink on">Editor</span>}</nav>
         <span className="push account"><span className="avatar" aria-hidden="true">{user.name.slice(0, 1).toUpperCase()}</span><span className="who">{user.name}</span>
           <button className="ghost sm" onClick={() => signOut().finally(() => { location.hash = "/"; setUser(null); })}>Sign out</button></span>
       </header>
@@ -82,8 +82,8 @@ function Breadboard() {
   return (
     <>
       <header>
-        <h1><a href="#/"><Icon name="logo" size={20} />Circuit<span>Sight</span></a></h1>
-        <nav><a className="navlink" href="#/"><Icon name="grid" />Projects</a><a className="navlink" href="#/archive"><Icon name="archive" />Archive</a><span className="navlink on"><Icon name="gauge" />Breadboard lab</span></nav>
+        <h1><a href="#/"><Icon name="logo" size={18} />CircuitSight</a></h1>
+        <nav><a className="navlink" href="#/">Projects</a><a className="navlink" href="#/archive">Archive</a><span className="navlink on">Breadboard lab</span></nav>
       </header>
       <div className="labbar card">
         <div className="field wide"><span>Project</span><Select label="Open project" placeholder="Open a project" value={project?.id ?? ""} onChange={open}

@@ -23,14 +23,9 @@ export default function Auth({ done }: { done: (user: User) => void }) {
   };
   return (
     <div className="auth">
-      <div className="auth-mat">
-        <h1><Icon name="logo" size={24} />Circuit<span>Sight</span></h1>
+      <div className="auth-head">
+        <h1><Icon name="logo" size={22} />CircuitSight</h1>
         <p>Design, check and record your electronics builds.</p>
-        <ul>
-          <li><Icon name="draft" size={18} />Start from an objective or a photo</li>
-          <li><Icon name="gauge" size={18} />See currents and wiring faults before you power up</li>
-          <li><Icon name="archive" size={18} />Keep a searchable archive of what you have made</li>
-        </ul>
       </div>
       <form className="card auth-card" onSubmit={submit}>
         <h2>{creating ? "Create your account" : "Sign in"}</h2>

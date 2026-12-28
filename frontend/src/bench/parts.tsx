@@ -53,7 +53,7 @@ export const ledColor = (p: PartData) => {
 };
 
 export function Body({ part, w, h, glow }: { part: PartData; w: number; h: number; glow: number }) {
-  const lead = (x1: number, x2: number) => <line x1={x1} x2={x2} y1={0} y2={0} stroke="#cfd3d6" strokeWidth={3} />;
+  const lead = (x1: number, x2: number) => <line x1={x1} x2={x2} y1={0} y2={0} stroke="#a1a1aa" strokeWidth={3} />;
   if (part.type === "resistor") return <>
     {lead(-48, -26)}{lead(26, 48)}
     <rect x={-27} y={-11} width={54} height={22} rx={9} fill="#d8b98a" stroke="#8d6b3f" />
@@ -74,13 +74,13 @@ export function Body({ part, w, h, glow }: { part: PartData; w: number; h: numbe
   if (part.type === "pushbutton") return <>{lead(-48, -18)}{lead(18, 48)}<rect x={-18} y={-18} width={36} height={36} rx={5} fill="#c7c9cc" stroke="#777" /><circle r={10} fill="#26221d" /></>;
   if (part.type === "piezo") return <>{lead(-48, -20)}{lead(20, 48)}<circle r={21} fill="#c9a44c" /><circle r={13} fill="#ece9df" /></>;
   if (part.type === "photoresistor") return <>{lead(-48, -16)}{lead(16, 48)}<circle r={16} fill="#e9e2c8" stroke="#9b7d2f" /><path d="M-9 -6 H7 V0 H-9 V6 H9" fill="none" stroke="#b5452e" strokeWidth={2.5} /></>;
-  const fill = isBoard(part.type) ? (part.type.startsWith("raspberry") || part.type.startsWith("xiao") ? "#1f6b46" : part.type.startsWith("arduino") ? "#0f6f7c" : "#23282f") : part.type === "battery" ? "#2b2b2b" : part.type === "servo" ? "#2b5ea8" : part.type === "i2c_module" ? "#6a3f91" : part.type === "other" ? "#3b3f45" : "#1f4f9a";
+  const fill = isBoard(part.type) ? "#f4f4f5" : "#ffffff";
   return <>
-    <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={isBoard(part.type) ? 14 : 8} fill={fill} stroke="#00000066" strokeWidth={2} />
+    <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={isBoard(part.type) ? 14 : 8} fill={fill} stroke="#a1a1aa" strokeWidth={1.25} />
     {isBoard(part.type) && <>
-      <rect x={-34} y={-h / 2 - 9} width={68} height={30} rx={3} fill="#c3c7ca" stroke="#777" />
-      <rect x={-21} y={h / 2 - 150} width={42} height={104} rx={3} fill="#1b1d20" />
-      <text x={0} y={-h / 2 + 62} textAnchor="middle" fill="#e8f6f7" fontSize={14} fontWeight={700} letterSpacing={2}>{(library.boards[part.type]?.name ?? "").replace(/\s*\(.*$/, "").replace(/^(Arduino|Raspberry Pi) /, "").replace(/[- ]DevKit.*/, "").toUpperCase().slice(0, 12)}</text>
+      <rect x={-34} y={-h / 2 - 9} width={68} height={30} rx={3} fill="#e4e4e7" stroke="#a1a1aa" />
+      <rect x={-21} y={h / 2 - 150} width={42} height={104} rx={3} fill="#e4e4e7" />
+      <text x={0} y={-h / 2 + 62} textAnchor="middle" fill="#0a0a0a" fontSize={14} fontWeight={700} letterSpacing={2}>{(library.boards[part.type]?.name ?? "").replace(/\s*\(.*$/, "").replace(/^(Arduino|Raspberry Pi) /, "").replace(/[- ]DevKit.*/, "").toUpperCase().slice(0, 12)}</text>
     </>}
     {part.type === "hc_sr04_ultrasonic" && [-24, 24].map((y) => <g key={y} transform={`translate(0 ${y * 0.9})`}><circle r={19} fill="#c9ccd0" /><circle r={12} fill="#3c4046" /></g>)}
     {!isBoard(part.type) && [-1, 1].map((s) => <circle key={s} cx={s * (w / 2 - 9)} cy={h / 2 - 9} r={3.5} fill="#e7e2d4" opacity={0.7} />)}

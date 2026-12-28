@@ -4,7 +4,7 @@ import { Body, getLibrary, isBoard, layout, ledColor } from "./parts";
 import { Analysis, Design, End } from "./types";
 
 type XY = { x: number; y: number };
-const PALETTE = ["#ffc233", "#57b8ff", "#63d97c", "#c99bff", "#ff8fc4", "#4fdcd0", "#f2f2f2", "#ff9a4d"];
+const PALETTE = ["#d97706", "#2563eb", "#16a34a", "#9333ea", "#db2777", "#0891b2", "#65a30d", "#ea580c"];
 const title = (p: Design["parts"][number]) => {
   const name = (p.name || p.type).replace(/\s*\(.*$/, "");
   const short = name.length > 22 ? `${name.slice(0, 21)}…` : name;
@@ -22,7 +22,7 @@ function netsOf(d: Design) {
   const color = new Map<string, string>(); let n = 0;
   groups.forEach((members) => {
     const pins = members.map((m) => m.split("\u0000")[1]);
-    const c = pins.includes("GND") ? "#161616" : pins.some((p) => ["5V", "3V3", "VCC", "VIN"].includes(p)) ? "#ff5a3c" : PALETTE[n++ % PALETTE.length];
+    const c = pins.includes("GND") ? "#27272a" : pins.some((p) => ["5V", "3V3", "VCC", "VIN"].includes(p)) ? "#dc2626" : PALETTE[n++ % PALETTE.length];
     members.forEach((m) => color.set(m, c));
   });
   return { find, color };
@@ -164,19 +164,18 @@ export default function Canvas({ design, storageKey, analysis, power, focus, fre
           <rect x={-4000} y={-4000} width={8000} height={8000} fill="url(#mat)" />
           {design.parts.map((p) => { const s = shapes.get(p.id)!, c = at(p.id);
             return <g key={p.id} transform={`translate(${c.x} ${c.y})`} className="node" onPointerDown={(e) => down(e, p.id)} onPointerMove={move} onPointerUp={up}>
-              <rect x={-s.w / 2 + 3} y={-s.h / 2 + 6} width={s.w} height={s.h} rx={12} fill="#00000030" />
               <title>{p.name}{p.value ? ` (${p.value})` : ""}</title><Body part={p} w={s.w} h={s.h} glow={power && p.type === "led" ? Math.min(1, (current.get(p.id) ?? 0) / 12) : 0} />
             </g>; })}
           {design.wires.map((w, i) => {
             const a = pinAt(w.a, w.b), b = pinAt(w.b, w.a); if (!a || !b || !live(w)) return null;
-            const net = find(key(w.a)), c = color.get(key(w.a)) ?? "#ddd", sure = w.status === "confirmed" || w.status === "agreed";
+            const net = find(key(w.a)), c = color.get(key(w.a)) ?? "#a1a1aa", sure = w.status === "confirmed" || w.status === "agreed";
             const dim = (focus != null && focus !== i) || (hoverNet && hoverNet !== net);
             const lit = focus === i || picked === i || freshSet.has(key(w.a)) || freshSet.has(key(w.b));
             return <g key={i} opacity={dim ? 0.18 : 1} className="wire" onPointerEnter={() => setHover(key(w.a))} onPointerLeave={() => setHover(null)}
               onPointerDown={(e) => { e.stopPropagation(); setPicked(i); setPart(null); setMouse(world(e)); }}>
               <path d={curve(a, b)} stroke="transparent" strokeWidth={16} fill="none" />
-              {lit && <path d={curve(a, b)} stroke="#ffe066" strokeWidth={13} fill="none" opacity={0.55} className="pulse" />}
-              <path d={curve(a, b)} stroke="#0006" strokeWidth={7} fill="none" strokeLinecap="round" />
+              {lit && <path d={curve(a, b)} stroke="#facc15" strokeWidth={13} fill="none" opacity={0.55} className="pulse" />}
+              <path d={curve(a, b)} stroke="#fff" strokeWidth={6} fill="none" strokeLinecap="round" />
               <path d={curve(a, b)} stroke={c} strokeWidth={4.5} fill="none" strokeLinecap="round" strokeDasharray={sure ? undefined : "11 7"} />
               {power && flowing.has(net) && <path d={curve(a, b)} stroke="#fff" strokeWidth={2} fill="none" strokeDasharray="3 17" className="flow" />}
             </g>; })}
@@ -185,12 +184,12 @@ export default function Canvas({ design, storageKey, analysis, power, focus, fre
               const end = { part: p.id, pin: pin.name }, used = color.has(key(end));
               return <g key={pin.name} transform={`translate(${c.x + pin.x} ${c.y + pin.y})`} className={`pin${from && key(from) === key(end) ? " armed" : ""}`}
                 onPointerDown={(e) => tapPin(end, e)} onPointerEnter={() => setHover(key(end))} onPointerLeave={() => setHover(null)}>
-                <circle r={9} fill="transparent" /><circle r={used ? 4.5 : 3.5} className="dot" fill={used ? "#f4f0e4" : "#0b0b0b"} stroke="#d8c47a" strokeWidth={1.5} />
+                <circle r={9} fill="transparent" /><circle r={used ? 4.5 : 3.5} className="dot" fill={used ? "#27272a" : "#fff"} stroke="#71717a" strokeWidth={1.5} />
                 <text x={-pin.side * 9} y={4} textAnchor={pin.side === 1 ? "end" : "start"} opacity={used || isBoard(p.type) || !/^(resistor|led)$/.test(p.type) ? 1 : 0.6}>{pin.name}</text>
               </g>; })}</g>; })}
           {design.parts.map((p) => { const s = shapes.get(p.id)!, c = at(p.id);  // names sit above the wires
             return <text key={p.id} x={c.x} y={c.y + (isBoard(p.type) ? s.h / 2 - 14 : s.h / 2 + 15)} textAnchor="middle" className="partname">{title(p)}</text>; })}
-          {from && pinAt(from) && <path d={`M${pinAt(from)!.x} ${pinAt(from)!.y} L${mouse.x} ${mouse.y}`} stroke="#ffe066" strokeWidth={3} strokeDasharray="6 5" fill="none" pointerEvents="none" />}
+          {from && pinAt(from) && <path d={`M${pinAt(from)!.x} ${pinAt(from)!.y} L${mouse.x} ${mouse.y}`} stroke="#0a0a0a" strokeWidth={2} strokeDasharray="6 5" fill="none" pointerEvents="none" />}
         </g>
       </svg>
       <div className="canvas-tools">
