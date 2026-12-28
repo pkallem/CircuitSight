@@ -4,6 +4,7 @@ from __future__ import annotations
 import os
 import sqlite3
 import threading
+import time
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -32,7 +33,7 @@ class Database:
             from psycopg.rows import dict_row
 
             self._connect = lambda: psycopg.connect(url, row_factory=dict_row, prepare_threshold=None)
-            self.conn = self._connect()
+            self.conn, self.used = self._connect(), time.monotonic()
         else:
             root.mkdir(parents=True, exist_ok=True)
             self.conn = sqlite3.connect(root / "workbench.db", check_same_thread=False, timeout=15)
@@ -57,8 +58,8 @@ class Database:
     def transaction(self):
         """Serialised in this process; commits on success. Reconnects a dropped hosted connection."""
         with self.lock:
-            if self.postgres and (self.conn.closed or self.conn.broken):
-                self.conn = self._connect()
+            if self.postgres:
+                self._revive()
             try:
                 yield self
                 self.conn.commit()
@@ -68,6 +69,18 @@ class Database:
                 except Exception:
                     pass
                 raise
+
+    def _revive(self) -> None:
+        """Hosted databases sleep and drop idle connections, and the client only finds out on use."""
+        dead = self.conn.closed or self.conn.broken
+        if not dead and time.monotonic() - self.used > 30:
+            try:
+                self.conn.execute("SELECT 1")
+            except Exception:
+                dead = True
+        if dead:
+            self.conn = self._connect()
+        self.used = time.monotonic()
 
     def run(self, sql: str, args: tuple = ()):
         return self.conn.execute(sql.replace("?", "%s") if self.postgres else sql, args)
